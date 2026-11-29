@@ -26,6 +26,7 @@ class DepartmentTree{
         DepartmentTree();       //constructor
         ~DepartmentTree();      //destructor to free each node
 
+        //to prevent the objects of class from being copied
         DepartmentTree(const DepartmentTree&) = delete;
         DepartmentTree& operator=(const DepartmentTree&) = delete;
 
@@ -47,6 +48,15 @@ class DepartmentTree{
         //displaying in preorder traversal
         void displayPreorder() const;
 
+        //displaying postorder traversal
+        void displayPostorder() const;
+
+        //displaying level order traversal
+        void displayLevelorder() const;
+
+        //displaying total dptmts, leaves, and height of tree
+        void displayStatistics() const;
+
     private:
         DepartmentNode* root;
 
@@ -64,6 +74,12 @@ class DepartmentTree{
         
         //to support displayPreorder from public
         void collectPreorder(const DepartmentNode* node, std::vector<std::string>& result) const;
+
+        //to support displayPostorder from public
+        void collectPostorder(const DepartmentNode* node, std::vector<std::string>& result) const;
+
+        //to support displayStatistics from public
+        void countNodes(const DepartmentNode* node, int depth, int& total, int& leaves, int& height) const;
 };
 
 #endif

@@ -1,6 +1,6 @@
 // main.cpp
 // Purpose: load data files and run the Milestone 1 menu.
-// Author: Member B (shared)
+// Author: All members - Jake, Shreyas, Samuel 
 
 #include <iostream>
 #include <string>
@@ -12,23 +12,31 @@
 
 using namespace std;
 
-// print M1 menu
+//Our final menu
 static void printMenu() {
     cout << "\n===== Campus Menu =====\n"
         << "1. View all facilities\n"
         << "2. Search facility by ID\n"
-        << "3. View campus graph\n"
-        << "4. Display graph counts and degrees\n"
-        << "5. Find reachable buildings (BFS)\n"
-        << "6. Add department\n"
-        << "7. Search department\n"
-        << "8. Display department hierarchy\n"
-        << "9. Run preorder traversal\n"
-        << "10. Exit\n"
+        << "3. Search fecility by name\n"
+        << "4. Search facility by category\n"
+        << "5. View campus graph\n"
+        << "6. Display graph counts and degrees\n"
+        << "7. Find reachable buildings (BFS)\n"
+        << "8. Find shortest path (BFS)\n"
+        << "9. Add department\n"
+        << "10. Search department\n"
+        << "11. Display department hierarchy\n"
+        << "12. Run preorder traversal\n"
+        << "13. Postorder traversal\n"
+        << "14. Level-order traversal\n"
+        << "15. Deaprtment statistics\n"
+        << "16. Facility Category report\n"
+        << "17. Graph connectivity report\n"
+        << "18. Exit\n"
         << "Choice: ";
 }
 
-// read choice 1-10; -1 invalid, -2 EOF
+// read choice 0-18; -1 invalid, -2 EOF
 static int readChoice() {
     string line;
     if (!getline(cin, line)) return -2;
@@ -38,7 +46,7 @@ static int readChoice() {
         if (line[i] < '0' || line[i] > '9') return -1;
     }
     int n = stoi(line);
-    return (n >= 1 && n <= 10) ? n : -1;
+    return (n >= 0 && n <= 18) ? n : -1;
 }
 
 // prompt for a name; false + error if blank
@@ -96,16 +104,29 @@ int main(int argc, char* argv[]) {
                     facilities.findID(name);
                 break;
             case 3:
-                graph.displayGraph();
-                break;
+                // Member A -- search facility by name
+                break;            
             case 4:
-                graph.displayCounts();
+                // Member A -- search facility by category
                 break;
             case 5:
+                graph.displayGraph();
+                break;
+            case 6:
+                graph.displayCounts();
+                break;
+            case 7:
                 if (readName("Enter starting building: ", name))
                     graph.displayReachable(name);
                 break;
-            case 6:
+            case 8:
+                if (readName("Enter starting building: ", name)) {
+                    string dest;
+                    if (readName("Enter destination building: ", dest))
+                        graph.displayShortestPath(name, dest);
+                }
+                break;
+            case 9:
                 if (readName("Enter department name: ", name)) {
                     string parent, error;
                     bool isRoot = tree.isEmpty();
@@ -119,22 +140,38 @@ int main(int argc, char* argv[]) {
                     }
                 }
                 break;
-            case 7:
+            case 10:
                 if (readName("Enter department name: ", name)){
                     tree.displayDepartment(name);
                 }
                 break;
-            case 8:
+            case 11:
                 tree.displayHierarchy();
                 break;
-            case 9:
+            case 12:
                 tree.displayPreorder();
                 break;
-            case 10:
+            case 13:
+                tree.displayPostorder();
+                break;
+            case 14:
+                tree.displayLevelorder();
+                break;
+            case 15:
+                tree.displayStatistics();
+                break;
+            case 16:
+                //Member A --- facility category report
+                break;
+            case 17:
+                graph.displayConnectivity();
+                break;
+            case 0: //I know it seems off but the instructions say option 0 also exits
+            case 18:
                 cout << "Goodbye.\n";
                 return 0;
             default:
-                cout << "Error: invalid choice. Enter a number from 1 to 10.\n";
+                cout << "Error: invalid choice. Enter a number from 0 to 18.\n";
                 break;
         }
     }
