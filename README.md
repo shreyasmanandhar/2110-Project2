@@ -1,19 +1,19 @@
 # Overview
-**Foundations of Data Structures CSCE 2110 - Project 1 [Smart Campus Navigation and Facility Analytics System] - <ins>Milestone 1</ins>**
+**Foundations of Data Structures CSCE 2110 - Project 1 [Smart Campus Navigation and Facility Analytics System] - <ins>Final Submission</ins>**
 
-This project is intended to design a program that models a university campus. It loads buildings, building connections, facilities, and academic departments from text files, then lets the user explore them through a menu-driven command-line interface.
+This project is intended to design a program that models a university campus. It loads buildings, building connections, facilities, and academic departments from text files, then lets the user to explore campus resources, navigate between buildings, examine department hierarchies, and view summary reports.
 
-The project applies data structures and algorithms: a hash table with separate chaining (facilities), an undirected graph with an adjacency list and breadth-first search (buildings), and a general tree with preorder traversal (departments).
+Data structures and algorithms applied by this project are: a hash table with separate chaining (facilities), an undirected graph with an adjacency list for campus navigation, and a general tree with department hierarchy.
 
 ## Functionality Description
 
 * main.cpp: It loads all data files at startup, then runs a menu loop until the user shooses to exits.
 
-* Facilities: Facilities, HashTable, and Chain (SeparateChaining) store facilities in a hash table of 11 buckets. Collisions are handled with separate chaining, where each bucket is a linked list. Facility IDs are stored in uppercase, so searches are not case-sensitive. A facility is accepted only if its building exists in the campus graph and its ID is not already in the table.
+* Facilities: Facilities, HashTable, and Chain (SeparateChaining) store facilities in a hash table of 11 buckets. Collisions are handled with separate chaining, where each bucket is a linked list. Facility IDs are stored in uppercase, so searches are not case-sensitive. The program supports separate chaining, where each bucket maintains a linked list of records. The program supports searched by facility ID, complete name, and category, as well as facility category report.
 
-* Campus Graph: CampusGraph stores buildings as vertices and connections as undirected edges in an adjacency list. It can print each building with its neighbors, a degree table with totals, and a breadth-first search (BFS) that lists every building reachable from a chosen building along with its distance.
+* Campus Graph: CampusGraph stores buildings as vertices and connections as undirected edges in an adjacency list. It supports displaying the graph, calculating building degrees, finding reachable buildings using Breadth-First Search (BFS), finding shortest paths, and generating a graph connectivity report.
 
-* Department Tree: DepartmentTree stores departments as a general tree. Each department has one parent and any number of children, and the first department added becomes the root. It supports adding a department, looking one up (parent, number of direct children, depth), printing the indented hierarchy, and a preorder traversal. Department names are not case-sensitive and must be unique.
+* Department Tree: DepartmentTree stores departments as a general tree. Each department has one parent and any number of children, and the first department added becomes the root. It supports adding a department, looking one up (parent, number of direct children, depth), printing the indented hierarchy, preorder, postorder, and level-order traversals, and calculating department statistics such as total departments, lead count, and tree height.
 
 * Utilities: This is an additional feature implemented through Utils which we planned to create for the ease of teh team. Utils provides shared helpers for trimming text, case-insensitive comparison, splitting fields, skipping blank and comment lines, and printing load warnings.
 
@@ -43,15 +43,23 @@ The project also includes additional files such as documentations and folder of 
 
 ## Menu Options
 1. View all facilities
-3. Search facility by ID
-4. View campus graph
-5. Display graph counts and degrees
-6. Find reachable buildings (BFS)
-7. Add department
-8. Search department
-9. Display department hierarchy
-10. Run preorder traversal
-11. Exit
+2. Search facility by ID
+3. Search facility by name
+4. Search facility by category
+5. View campus graph
+6. Display graph counts and degrees
+7. Find reachable buildings (BFS)
+8. Find shortest path (BFS)
+9. Add department
+10. Search Department
+11. Display department hierarchy
+12. Preorder traversal
+13. Postorder traversal
+14. Level-order traversal
+15. Department statistics
+16. Facility category report
+17. Graph connectivity report
+18. Exit
 
 ## Data File Format
 
@@ -88,5 +96,7 @@ Common problems
 
 * 0.1 – Milestone 1
     * This version is the Initial Release and is the core functionality of the full system.
+* 0.2 - Final Submission
+    * This version is the Final Release with added facility name and category searches, shortest-path navigation, postorder and level-order traversals, department statistics, and facility category and graph connectivity reports.
 
 ## THANK YOU

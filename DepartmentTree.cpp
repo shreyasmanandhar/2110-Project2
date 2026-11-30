@@ -6,6 +6,7 @@
 #include "Utils.h"
 #include <fstream>
 #include <iostream>
+#include <queue> //adding it for level-order
 
 using namespace std;
 
@@ -219,4 +220,81 @@ void DepartmentTree::displayPreorder() const{
         cout << result[i];
     }
     cout << endl;
+}
+
+//to help displayPostorder recursively
+void DepartmentTree::collectPostorder(const DepartmentNode* node, vector<string>& result) const{
+    for (size_t i=0; i < node->children.size(); i++){
+        collectPostorder(node->children[i],result);
+    }
+    result.push_back(node->name);
+}
+
+//displaying in postorder
+void DepartmentTree::displayPostorder() const{
+    if (root == nullptr){
+        cout << "No departments are loaded." << endl;
+        return;
+    }
+    vector<string> result;
+    collectPostorder(root,result);
+    cout << "Postorder: ";
+    for (size_t i=0; i < result.size(); i++){
+        if (i>0) cout << ", ";
+        cout << result[i];
+    }
+    cout <<  endl;
+}
+
+//displaying in level order using queue
+void DepartmentTree::displayLevelorder() const{
+    if (root == nullptr){
+        cout << "No departments are loaded." << endl;
+        return;
+    }
+    queue<const DepartmentNode*> waiting;
+    waiting.push(root);
+    cout << "Level-order: ";
+    bool first = true;
+    while (!waiting.empty()){
+        const DepartmentNode* node = waiting.front();
+        waiting.pop();
+        if (!first) cout << ", ";
+        cout << node->name;
+        first = false;
+        for (size_t i=0; i < node->children.size(); i++){
+            waiting.push(node->children[i]);
+        }
+    }
+    cout <<  endl;
+}
+
+//to help displayStatistics recursively
+void DepartmentTree::countNodes(const DepartmentNode* node, int depth, int& total, int& leaves, int& height) const{
+    total++;
+    if (node->children.empty()){
+        leaves = leaves + 1; 
+    }
+    if (depth > height){
+        height = depth;
+    }
+    for (size_t i=0; i < node->children.size(); i++){
+        countNodes(node->children[i], depth+1, total, leaves, height);
+    }
+}
+
+//displaying total departments, leaves, and height
+void DepartmentTree::displayStatistics() const{
+    if (root == nullptr){
+        cout << "No departments are loaded." << endl;
+        cout << "Total departments: 0" << endl;
+        cout << "Leaf departments: 0" << endl;
+        cout << "Tree height: N/A" << endl;
+        return;
+    }
+    int total = 0, leaves = 0, height = 0;
+    countNodes(root, 0, total, leaves, height);
+    cout << "Total departments: " << total << endl;
+    cout << "Leaf departments: " << leaves << endl;
+    cout << "Tree height: " << height <<  endl;
 }

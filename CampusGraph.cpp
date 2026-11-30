@@ -214,3 +214,70 @@ void CampusGraph::displayReachable(const string& startName) const {
     for (size_t i = 0; i < order.size(); ++i) cout << names[order[i]] << " (distance " << dist[order[i]] << ")\n";
     cout << "Reachable: " << order.size() << " of " << names.size() << " buildings\n";
 }
+
+//print shortest path
+void CampusGraph::displayShortestPath(const string& startName, const string& destName) const {
+    if (names.empty()) {
+        cout << "No buildings are loaded.\n";
+        return;
+    }
+    int start = findBuilding(startName);
+    int dest = findBuilding(destName);
+    if (start == -1) cout << "Error: unknown building \"" << trim(startName) << "\"\n";
+    if (dest == -1) cout << "Error: unknown building \"" << trim(destName) << "\"\n";
+    if (start == -1 || dest == -1) return;
+
+    vector<int> dist;
+    vector<int> order = bfs(start, dist);
+    if (dist[dest] == -1) {
+        cout << "No path exists from " << names[start] << " to " << names[dest] << ".\n";
+        return;
+    }
+
+    //walk back from dest; first neighbor in visit order is the BFS parent
+    vector<int> path(1, dest);
+    while (path.back() != start) {
+        size_t i = 0;
+        while (!hasEdge(order[i], path.back())) ++i;
+        path.push_back(order[i]);
+    }
+
+    cout << "Shortest path:\n";
+    for (size_t i = path.size(); i > 0; --i) cout << names[path[i - 1]] << "\n";
+    cout << "Number of connections: " << dist[dest] << "\n";
+}
+
+//print connectivity report
+void CampusGraph::displayConnectivity() const {
+    if (names.empty()) {
+        cout << "No buildings are loaded.\n" << "Total buildings: 0\n" << "Total connections: 0\n"
+             << "Connected components: 0\n";
+        return;
+    }
+
+    int highest = 0;
+    for (size_t i = 0; i < names.size(); ++i)
+        if (degree(static_cast<int>(i)) > highest) highest = degree(static_cast<int>(i));
+
+    string top, isolated;
+    for (size_t i = 0; i < names.size(); ++i) {
+        if (degree(static_cast<int>(i)) == highest) top += (top.empty() ? "" : ", ") + names[i];
+        if (adj[i].empty()) isolated += (isolated.empty() ? "" : ", ") + names[i];
+    }
+
+    //one BFS per component
+    int components = 0;
+    vector<bool> seen(names.size(), false);
+    for (size_t i = 0; i < names.size(); ++i) {
+        if (seen[i]) continue;
+        ++components;
+        vector<int> dist;
+        vector<int> order = bfs(static_cast<int>(i), dist);
+        for (size_t j = 0; j < order.size(); ++j) seen[order[j]] = true;
+    }
+
+    cout << "Total buildings: " << names.size() << "\n" << "Total connections: " << edges << "\n";
+    cout << "Highest degree (" << highest << "): " << top << "\n";
+    cout << "Isolated buildings: " << (isolated.empty() ? "None" : isolated) << "\n";
+    cout << "Connected components: " << components << "\n";
+}
