@@ -1,7 +1,11 @@
-Design Document - Milestone 1
+Design Document - Final Submission
 
 1. HASH FUNCTION / COLLISIONS (Samuel Smethers)
 Design: The hash function takes the ID of the input and converts it to a large positive number and uses the modulus to bring it into bounds for assigning to an index variable. It does this by starting with a variable and multiplying it by 31 then adding the ascii value of the character in the first location, then it loops and multiplies that updated variable and adds the value of the next character, it continues this process until the end of the string. Once it has this value it uses the modulus operation to find the remainder and save this value as an integer to the index variable. The function uses 31 as the multiplier and 11 as the modulus because prime numbers help to maintain variety and spread the results across the table. The collision strategy is separate chaining which creates a linked list at the location of a collision. I chose this because it will keep all inputs and dynamically grow, and since the hash strategy is good at spreading the results the linked lists shouldn't get too long and slow the search process. It counts collisions by checking the index of the potential new storage to see if it has a value already. If it does already have a value it then adds to the collision count and starts the chain. The hash table has 11 buckets to store pointers to a facility, if a bucket is accessed and already stores a value then the table will create a chain at that bucket location to store the new facility after the one already stored in that location, this maintains the 11 bucket capacity overall because it will always store a proper input, it will just add to the search time if a chain becomes to long in a bucket.
+
+Final Additions (Samuel Smethers)
+To search for facility by name the function (Hashtable.cpp, findFacName) reads input from the user and trims off spaces. Then it starts a loop to look through every bucket in the table and add the number of matches found each iteration. During the bucket check it calls for a check of the linked list in each location. This function (SeparateChaining.cpp, searchName) takes the trimmed input from the previous function and iterates through the list in a loop and does a case insensitive compare of the input to the facility names record in the list. If it finds a match it prints the matches information, if no match is found then it tells the user it wasn't found in that bucket. After going through every bucket and list it prints the number of matches found. The search by category function (Hashtable.cpp, findCat) does the same order of operations as the find by name although the function it calls (SeparateChaining.cpp, searchCat) compares categories of records to the input. To generate the report for the categories I created a function called (Hashtable.cpp, FacCatReport). This function checks if a vector that contains recorded categories is empty and displays if it is. If it is not empty then it continues to print the report, there is a few lines for output set up then a nested loop. The outer loop iterates through the vector of categories, categories is a struct that contains a name and a count. This vector is filled when the hashtable is initially being loaded. After the hash table has done all of its checks in (Hashtable.cpp, loadTable) then it checks the vector to see if it is empty or if there is a matching category name already in the vector, it only adds to the vector when there is no match. This is intended to collect a list of the loaded categories without having duplicates. Now that I have a list to compare too, the nested loop in (Hashtable.cpp, FacCatReport) iterates through the buckets of the hash table calling a function (SeparateChaining.cpp, searchMatch) to iterate through the lists in the bucket comparing to the category name from the first loop and updating the associated count for each category until the whole hash table has been checked. It then prints the report displaying Category, count, and percentage of total recorded facilites.
+
 
 ===
 
@@ -24,9 +28,12 @@ Loading:
 Lookup: findBuilding() trims input and does a case-insensitive linear scan.
 Returns the vertex id; display always uses the buildings.txt spelling.
 
-BFS: std::queue + vector<bool> visited. A vertex is marked visited when
-enqueued. dist[v] = dist[parent] + 1. Visit order follows neighbor
-insertion order. The same graph is used for display, counts, and BFS.
+BFS: std::queue + vector<bool> visited. A vertex is marked visited when enqueued. dist[v] = dist[parent] + 1. Visit order follows neighborinsertion order. The same graph is used for display, counts, and BFS.
+
+Shortest path: runs the same BFS from the start, then walks back from thedestination. The parent of a vertex is the first vertex in visit order that connects to it, so neighbor order decides between equally short routes.
+dist = -1 means no path.
+
+Connectivity report: totals, all buildings tied for highest degree, isolated buildings (degree 0), and connected components (one BFS per unvisited vertex).
 
 ===
 
@@ -45,6 +52,9 @@ insertion order. The same graph is used for display, counts, and BFS.
 - getDepth: it travels parent pointers up to the root and runs on O(depth). The parent pointer also lets the display show a department's parent without a search.
 - displayHierarchy: it is a recursive function that return hierarchy with indented 4 spaces per depth level.
 - displayPreorder: it visits a node then each child, collects name into a vector and prints them. The runtime complexity is O(n).
+- displayPostorder: it visits each child before its parent, displaying the departments in postorder. The runtime complexity is O(n).
+- displayLevelorder: it uses a queue to visit departments level by level, starting from root. The runtime complexity is O(n).
+- displayStatistics: It calculates the total number of departments, leaf departments, and the height of the tree. An empty tree displays 0 departments, 0 leaves, and N/A for height.
 - Destructor: it is implemented through deleteTree and frees every child recursively, and finally the node.
 
 ===
@@ -53,10 +63,10 @@ insertion order. The same graph is used for display, counts, and BFS.
 
   *main.cpp        (shared) data dir arg, load order, menu. It is the main file that loads the data files and runs the menu loop. The data folder defaults to "data/" and can be passed as an argument. Menu input is verified/validated and the end of input or user's choice to exit completes the program.
 
-  *HashTable
+  *HashTable       (Samuel Smethers) hash table load, hashing function, search by id or name or category, category report, separate chaining files to create linked lists within the table, and facilities to store read                                          information into the table.
 
-  *CampusGraph     (Jake) graph load, display, degrees, BFS
+  *CampusGraph     (Jake) graph load, display, degrees, BFS, shortest path, connectivity report
 
-  *DepartmentTree  (Shreyas) Department hierarchy and its traversals; all functions are listed in section 3 of this document
+  *DepartmentTree  (Shreyas) It manages the department hierarchy through a general tree. It supports adding and searching departments, displaying the hierarchy, preorder, postorder, and level-order traversals, and calculating department statistics.
 
   *Utils           (shared) trim, case helpers, field split, warning/summary output. It is an added functionality to aid the whole team with their sub-features and prevent any redundant block of coding. For example, there is no need for repeated validation/verification of inputs, files and changing or converting of lowercase and uppercase characters.

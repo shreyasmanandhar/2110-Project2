@@ -1,4 +1,5 @@
-Test Results - Milestone 1
+Test Results - Final Submission
+Team: Shreyas Manandhar, Jake Williamson, Samuel Smethers
 Format: test # | description | input | expected | actual | pass/fail
 
 ---------------- 10.1 FILE LOADING (graph files) ----------------
@@ -74,6 +75,75 @@ A4 | hash collision | F010|Research Help Desk|Library|Library
 A5 | duplicate key attempt | F001|Main Reading Room|Library|Library
 	Expected: Not accepted, duplicate ID -> F001|Main Reading Room|Library|Library
 	Actual: Not accepted, duplicate ID -> F001|Main Reading Room|Library|Library
+	PASS
+
+A7 | search for name, multiple facilities with the same name | Room 101
+	Expected: Found -> F005|Room 101|Engineering Building|Classroom
+			  Found -> F007|Room 101|Business Building|Classroom
+			  Found #2 matching facilities with the name: Room 101
+	Actual:   same as expected
+	PASS
+
+A8 | search for name that matches a category | Computer Lab
+	Expected:
+		No facility with Name "Computer Lab" was found in bucket # 1.
+		No facility with Name "Computer Lab" was found in bucket # 2.
+		No facility with Name "Computer Lab" was found in bucket # 3.
+		No facility with Name "Computer Lab" was found in bucket # 4.
+		No facility with Name "Computer Lab" was found in bucket # 5.
+		No facility with Name "Computer Lab" was found in bucket # 6.
+		No facility with Name "Computer Lab" was found in bucket # 7.
+		No facility with Name "Computer Lab" was found in bucket # 8.
+		No facility with Name "Computer Lab" was found in bucket # 9.
+		No facility with Name "Computer Lab" was found in bucket # 10.
+		No facility with Name "Computer Lab" was found in bucket # 11.
+		Found #0 matching facilities with the name: Computer Lab
+	Actual: same as expected
+	PASS
+
+A9 | search for category that matches a name | Computer Lab B
+	Expected:
+		No facility with category "Computer Lab B" was found in bucket # 1.
+		No facility with category "Computer Lab B" was found in bucket # 2.
+		No facility with category "Computer Lab B" was found in bucket # 3.
+		No facility with category "Computer Lab B" was found in bucket # 4.
+		No facility with category "Computer Lab B" was found in bucket # 5.
+		No facility with category "Computer Lab B" was found in bucket # 6.
+		No facility with category "Computer Lab B" was found in bucket # 7.
+		No facility with category "Computer Lab B" was found in bucket # 8.
+		No facility with category "Computer Lab B" was found in bucket # 9.
+		No facility with category "Computer Lab B" was found in bucket # 10.
+		No facility with category "Computer Lab B" was found in bucket # 11.
+		Found #0 matching facilities with the category: Computer Lab B
+	Actual: same as expected
+	PASS
+
+A10 | search for category | classroom 
+	Expected: 
+		Found -> F009|Room 205|Science Building|Classroom
+		Found -> F005|Room 101|Engineering Building|Classroom
+		Found -> F007|Room 101|Business Building|Classroom
+		Found #3 matching facilities with the category: Classroom
+	Actual: same as expected
+	PASS
+
+A11 | search for name ignore capitalization | MAIN reading RoOm
+	Expected:
+		Found -> F001|Main Reading Room|Library|Library
+		Found #1 matching facilities with the name: MAIN reading RoOm
+	Actual: same as expected
+	PASS
+
+A12 | search for category ignore capitalization | TutORing CeNteR
+	Expected:
+		Found -> F002|Tutoring Center|Library|Tutoring Center
+		Found #1 matching facilities with the category: TutORing CeNteR
+	Actual: same as expected 
+	PASS
+
+A13 | category report with no facilities | empty sample data
+	Expected: No Categories for facilities.
+	Actual: same as expected
 	PASS
 
 ---------------- 10.3 GRAPH AND BFS ----------------
@@ -213,9 +283,128 @@ C8 | Verify Preorder
    Conclusion: The program works as expected
    PASS
 
+---------------- FINAL SUBMISSION: Tests Start ----------------
+
+C9 | Postorder Traversal
+   Prompt to run: ./test_output
+   Menu Option: 13
+   Expected: The program will provide departments in postorder
+   Actual:
+	   Preorder: Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University
+   Conclusion: The program works as expected
+   PASS
+
+C10 | Level-order traversal
+   Prompt to run: ./test_output
+   Menu Option: 14
+   Expected: The program will provide departments in leve-order
+   Actual:
+	   Preorder: University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics
+   Conclusion: The program works as expected
+   PASS
+
+C11 | Department Statistics
+   Prompt to run: ./test_output
+   Menu Option: 15
+   Expected: The program will provide total departments, leaves, and tree height
+   Actual:
+	   Total departments: 7
+	   Leaf departments: 4
+	   Tree height: 2
+   Conclusion: The program works as expected
+   PASS
+
+C12 | Empty Tree Statistics
+   Prompt to run: ./test_output testdata/M1_testdata/empty_tree
+   Menu Option: 15
+   Expected: The program will provide 0 total departments, 0 leaves, and N/A tree height
+   Actual:
+	   No departments are loaded.
+	   Total departments: 0
+	   Leaf departments: 0
+	   Tree height: N/A
+   Conclusion: The program works as expected
+   PASS
+
+C12 | Empty Tree Statistics
+   Prompt to run: ./test_output testdata/Final_testdata/empty_tree
+   Menu Option: 15
+   Expected: The program will provide 0 total departments, 0 leaves, and N/A tree height
+   Actual:
+	   No departments are loaded.
+	   Total departments: 0
+	   Leaf departments: 0
+	   Tree height: N/A
+   Conclusion: The program works as expected
+   PASS
+
+C13 | Root-Only Tree Statistics
+   Prompt to run: ./test_output testdata/Final_testdata/root_only_tree
+   Menu Option: 15
+   Expected: The program will provide 1 total departments, 1 leaves, and 0 tree height
+   Actual:
+	   Total departments: 1
+	   Leaf departments: 1
+	   Tree height: 0
+   Conclusion: The program works as expected
+   PASS
+
+C14 | Traversals on Empty Tree
+   Prompt to run: ./test_output testdata/Final_testdata/empty_tree
+   Menu Option: 13 and 14
+   Expected: The program will output "No departments are loaded."
+   Actual:
+	   No departments are loaded.
+   Conclusion: The program works as expected
+   PASS
+
+C15 | Case-insensitive duplicate department names during file loading
+   Prompt to run: ./test_output testdata/Final_testdata/duplicate_departments
+   Menu Option: N/A
+   Expected: The duplicate node will be rejected
+   Actual:
+	   Warning: testdata/Final_testdata/duplicate_departments/departments.txt, line 4: Department "College of engineering" already exists.
+testdata/Final_testdata/duplicate_departments/departments.txt: 3 accepted, 1 rejected
+   Conclusion: The program works as expected
+   PASS
+
+C16 | Unknown Parent during File Loading
+   Prompt to run: ./test_output testdata/Final_testdata/unknown_parent
+   Menu Option: N/A
+   Expected: The node with unknown parent will not be accepted
+   Actual:
+	   Warning: testdata/Final_testdata/unknown_parent/departments.txt, line 4: Parent "College of AI" is UNKNOWN.
+testdata/Final_testdata/unknown_parent/departments.txt: 3 accepted, 1 rejected
+   Conclusion: The program works as expected
+   PASS
+
+C17 | Empty Fields and Whitespace Handling during File Loading
+   Prompt to run: ./test_output testdata/Final_testdata/field_validation
+   Menu Option: N/A
+   Expected: Empty department or Parent name warning will pop up
+   Actual:
+	   Warning: testdata/Final_testdata/field_validation/departments.txt, line 4: empty department or parent name
+Warning: testdata/Final_testdata/field_validation/departments.txt, line 5: empty department or parent name
+testdata/Final_testdata/field_validation/departments.txt: 3 accepted, 2 rejected
+   Conclusion: The program works as expected
+   PASS
+
+C18 | Department Name Containing #
+   Prompt to run: ./test_output testdata/Final_testdata/hash_in_name
+   Menu Option: 11 (or any other that displays the tree nodes)
+   Expected: The department with # in its name will be displayed normally
+   Actual:
+	   University
+    	       College of Engineering
+   	       Room #5 Hall
+   Conclusion: The program works as expected
+   PASS
+
+---------------- FINAL SUBMISSION: Tests Completed ----------------
+
 B16 | Invalid menu input | blank, "abc", "42", "-1", "5 x"
    Expected: error each time, menu recovers
-   Actual:   "Error: invalid choice. Enter a number from 0 to 9." x5, menu redisplayed
+   Actual:   "Error: invalid choice. Enter a number from 0 to 11." x5, menu redisplayed
    PASS
 
 B17 | Blank name at BFS prompt | menu 5, ""
@@ -230,5 +419,52 @@ B18 | Repeated operations after errors | errors above followed by menu 5 / 3 / 0
 
 B19 | End of input without 0 | printf '3\n' | ./campus
    Expected: no infinite loop
+   Actual:   prints Goodbye and exits
+   PASS
+
+---------------- FINAL: SHORTEST PATH AND CONNECTIVITY (graph) ----------------
+
+B20 | Shortest path | menu 10, "Library", "Engineering Building"
+   Expected: Library, Student Union, Science Building, Engineering Building; 3 connections
+   Actual:   matches
+   PASS
+
+B21 | Two equally short routes | menu 10, "Library", "Gym"
+   Expected: Library, Student Union, Gym (first neighbor wins); 2 connections
+   Actual:   matches
+   PASS
+
+B22 | Start equals destination | menu 10, "Library", "Library"
+   Expected: Library; 0 connections
+   Actual:   matches
+   PASS
+
+B23 | No path between buildings | menu 10, "Library", "Observatory"
+   Expected: no-path message
+   Actual:   "No path exists from Library to Observatory."
+   PASS
+
+B24 | Unknown start | menu 10, "Moon Base", "Library"
+   Expected: error naming start, return to menu
+   Actual:   Error: unknown building "Moon Base"
+   PASS
+
+B25 | Unknown destination | menu 10, "Library", "Moon Base"
+   Expected: error naming destination, return to menu
+   Actual:   Error: unknown building "Moon Base"
+   PASS
+
+B26 | Name matching in path prompts | menu 10, "  library ", "GYM"
+   Expected: same path as B21
+   Actual:   matches
+   PASS
+
+B27 | Connectivity report with isolated building | menu 11, sample data
+   Expected: 7 buildings, 6 connections, highest degree (3) Student Union, isolated Observatory, 2 components
+   Actual:   matches
+   PASS
+
+B28 | Exit option | menu 0
+   Expected: program exits cleanly
    Actual:   prints Goodbye and exits
    PASS

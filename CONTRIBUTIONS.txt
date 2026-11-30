@@ -1,7 +1,10 @@
-Contributions - Milestone 1
+Contributions - Final Submission
 
-Samuel Smethers
+Samuel Smethers:
 I completed the files Facilities.h/.cpp to store facility objects on load. I also completed the HashTable.h/.cpp with accompanying files SeparateChaining.h/cpp to create the hash table and linked lists for the buckets in the table. I did partial integration with main but received help from team with full integration. I ran tests on the hashing functions and recorded them in the test results file and described the hashing functions in the design document. I contributed to GitHub with these files and assisting others with approval and merging.
+
+Samuel Smethers Final:
+For the final submission of project 2 I completed the code for: search facility by name, search facility by category, and the category report, these built on the files of SeparateChaining.h/cpp and HashTable.h/.cpp. While creating the code I used the cell machines to check for compilation as I went, and once I completed my portion I tested it by itself and with my teammates code integrating my portion into main.cpp. Then I added the results of my testing to the testing document. After completing the testing, I explained the reason for my decisions and how the code was intended to work in the design document. Throughout this process I contributed to Github with my work and did reviews and approvals for my teammates. Finally, I added my portion to this document.
 
 Jake Williamson:
 include/CampusGraph.h, src/CampusGraph.cpp
@@ -9,6 +12,7 @@ include/Utils.h, src/Utils.cpp
 src/main.cpp
 testdata/graph_*, testdata/missing_connections
 graph sections of design_document.txt and test_results.txt
+I built campus graph, which includes BFS reachability, shortest path, connectivity reporting, & utils menu & helpers. I reused BFS visit order to walk back from destination to preserve the neighbor order tie direction.
 
 Shreyas Manandhar:
-I implemented a general tree for the department hierarchy. Each node of the tree keeps a pointer to its parent and a vector of children. It makes it efficient because the depth and the parent can be found without explicit search from the root. I wrote DepartmentTree.h/.cpp which had the Departments.txt loader. I also coded validation rules which define that root's parent must be NONE, name should be unique and case-insensitive, NONE cannot be used as a name. I implemented addition of a department, case-insensitive search, hierarchy display, and preorder traversal using recursion for traversals. The deleting of tree nodes also used recursion. I tested my portion as well as the whole program in a CELL machine.
+For the final submission, I have extended my department tree implementation by adding postorder and level-order traversals, with level-order traversal implemented using a queue. I also implemented department statistics to calculate the total number of departments, the number of leaf nodes, and the height of the tree. The additions were built on the existing DepartmentTree.h and DepartmentTree.cpp files, which already handle department loading, validation, addition, searching, hierarchy display, and preorder traversal. I tested the new features with different tree configurations, such as empty, root-only, and other sample trees on one of the CELL machines. Apart from those, I made required edits on the main.cpp file, fulfilled my responsibilities in the Git Repo, designed test data files, and handled bookkeeping as the team lead.
