@@ -1,6 +1,6 @@
 // main.cpp
 // Purpose: load data files and run the Milestone 1 menu.
-// Author: Member B (shared)
+// Author: Jake Williamson
 
 #include <iostream>
 #include <string>
@@ -13,6 +13,7 @@
 using namespace std;
 
 // print M1 menu
+// Member A / C --- once all Final items exist, renumber to match spec 6.9
 static void printMenu() {
     cout << "\n===== Campus Menu =====\n"
         << "1. View all facilities\n"
@@ -24,11 +25,16 @@ static void printMenu() {
         << "7. Search department\n"
         << "8. Display department hierarchy\n"
         << "9. Run preorder traversal\n"
-        << "10. Exit\n"
+        << "10. Find shortest path (BFS)\n"
+        << "11. Graph connectivity report\n"
+        // Member A --- add name search, category search, category report lines here
+        // Member C --- add postorder, level-order, department statistics lines here
+        << "0. Exit\n"
         << "Choice: ";
 }
 
-// read choice 1-10; -1 invalid, -2 EOF
+// read choice 0-11; -1 invalid, -2 EOF
+// Member A / C --- raise the upper limit when adding menu options
 static int readChoice() {
     string line;
     if (!getline(cin, line)) return -2;
@@ -38,7 +44,7 @@ static int readChoice() {
         if (line[i] < '0' || line[i] > '9') return -1;
     }
     int n = stoi(line);
-    return (n >= 1 && n <= 10) ? n : -1;
+    return (n >= 0 && n <= 11) ? n : -1;
 }
 
 // prompt for a name; false + error if blank
@@ -131,10 +137,22 @@ int main(int argc, char* argv[]) {
                 tree.displayPreorder();
                 break;
             case 10:
+                if (readName("Enter starting building: ", name)) {
+                    string dest;
+                    if (readName("Enter destination building: ", dest))
+                        graph.displayShortestPath(name, dest);
+                }
+                break;
+            case 11:
+                graph.displayConnectivity();
+                break;
+            // Member A --- add cases for name search, category search (use readName), category report
+            // Member C --- add cases for postorder, level-order, department statistics (tree.___)
+            case 0:
                 cout << "Goodbye.\n";
                 return 0;
             default:
-                cout << "Error: invalid choice. Enter a number from 1 to 10.\n";
+                cout << "Error: invalid choice. Enter a number from 0 to 11.\n";
                 break;
         }
     }

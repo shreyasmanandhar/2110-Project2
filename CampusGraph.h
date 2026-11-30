@@ -39,6 +39,12 @@ public:
     //menu 5: BFS visit order and distances
     void displayReachable(const std::string& startName) const;
 
+    //menu 10: fewest-connection path
+    void displayShortestPath(const std::string& startName, const std::string& destName) const;
+
+    //menu 11: connectivity report
+    void displayConnectivity() const;
+
 private:
     std::vector<std::string> names;         //vertex spelling, file order
     std::vector<std::vector<int> > adj;     //neighbor indices, insertion order
