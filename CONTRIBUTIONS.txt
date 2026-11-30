@@ -1,4 +1,4 @@
-Contributions - Milestone 1
+Contributions - Final Submission
 
 Samuel Smethers:
 I completed the files Facilities.h/.cpp to store facility objects on load. I also completed the HashTable.h/.cpp with accompanying files SeparateChaining.h/cpp to create the hash table and linked lists for the buckets in the table. I did partial integration with main but received help from team with full integration. I ran tests on the hashing functions and recorded them in the test results file and described the hashing functions in the design document. I contributed to GitHub with these files and assisting others with approval and merging.
