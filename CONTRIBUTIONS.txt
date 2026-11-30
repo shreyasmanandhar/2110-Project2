@@ -1,7 +1,10 @@
 Contributions - Milestone 1
 
-Samuel Smethers
+Samuel Smethers:
 I completed the files Facilities.h/.cpp to store facility objects on load. I also completed the HashTable.h/.cpp with accompanying files SeparateChaining.h/cpp to create the hash table and linked lists for the buckets in the table. I did partial integration with main but received help from team with full integration. I ran tests on the hashing functions and recorded them in the test results file and described the hashing functions in the design document. I contributed to GitHub with these files and assisting others with approval and merging.
+
+Samuel Smethers Final:
+For the final submission of project 2 I completed the code for: search facility by name, search facility by category, and the category report, these built on the files of SeparateChaining.h/cpp and HashTable.h/.cpp. While creating the code I used the cell machines to check for compilation as I went, and once I completed my portion I tested it by itself and with my teammates code integrating my portion into main.cpp. Then I added the results of my testing to the testing document. After completing the testing, I explained the reason for my decisions and how the code was intended to work in the design document. Throughout this process I contributed to Github with my work and did reviews and approvals for my teammates. Finally, I added my portion to this document.
 
 Jake Williamson:
 include/CampusGraph.h, src/CampusGraph.cpp
