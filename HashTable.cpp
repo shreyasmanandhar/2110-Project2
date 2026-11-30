@@ -2,6 +2,7 @@
 #include "Utils.h"
 #include <fstream>
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -69,12 +70,16 @@ void HashTable::loadFacilities(const std::string& path, const CampusGraph& graph
     printLoadSummary(path, accepted, rejected,
                      " (capacity " + to_string(M) + ", entries " + to_string(totalCount) +
                      ", collisions " + to_string(collisions) + ")");
+
+    totalAccepted = accepted;
 }
 
 //add a facility to the table
 bool HashTable::loadTable(Facilities& tempFac){
     string tempID = tempFac.getID();
     int index = hash(tempID);
+
+    bool categoryFound = false;
 
     if(table[index]->isDuplicate(tempID))
     {
@@ -88,6 +93,34 @@ bool HashTable::loadTable(Facilities& tempFac){
     }
     table[index]->addFacility(tempFac);
     tempFac.displayFac();
+    
+    
+    if(CatHistory.size()==0)
+    {
+        Category tempCat;
+        tempCat.name = tempFac.getCat();
+        CatHistory.push_back(tempCat);
+    }
+    else
+    {
+        Category tempCat;
+        tempCat.name = tempFac.getCat();
+
+        vector<Category>::const_iterator it;
+        for(it = CatHistory.begin(); it != CatHistory.end(); ++it)
+        {
+            if(tempFac.getCat() == it->name)
+            {
+                categoryFound = true;
+            }
+        }
+
+        if(!categoryFound)
+        {
+            CatHistory.push_back(tempCat);
+        }
+    }
+
     totalCount++;
     return true;
 }
@@ -122,6 +155,48 @@ void HashTable::findID(string facID){
     }
 }
 
+//find facility name
+void HashTable::findFacName(string searchfacName){
+    string name = trim(searchfacName);
+    int bucket = 1;
+    int match = 0;
+
+    cout<<endl;
+    cout<<"---------------------------------------------------"<<endl;
+
+    for(int i = 0; i < M; ++i)
+    {
+        match = match + table[i]->searchName(name, bucket);
+        ++bucket;
+    }
+
+    cout<<"----------------------------------------------"<<endl;
+    cout<<endl;
+    cout<< "Found #"<<match<<" matching facilities with the name: "<< name <<endl;
+
+}
+
+//find category
+void HashTable::findCat(string searchfacCat){
+    string category = trim(searchfacCat);
+    int bucket = 1;
+    int match = 0;
+
+    cout<<endl;
+    cout<<"----------------------------------------------"<<endl;
+
+    for(int i = 0; i < M; ++i)
+    {
+        match = match + table[i]->searchCat(category, bucket);
+        ++bucket;
+    }
+
+    cout<<"----------------------------------------------"<<endl;
+    cout<<endl;
+    cout<< "Found #"<<match<<" matching facilities with the category: "<< category <<endl;
+
+}
+
 void HashTable::displayAll(){
     if (totalCount == 0)
     {
@@ -132,4 +207,32 @@ void HashTable::displayAll(){
     {
         table[i]->printAll();
     }
+}
+
+void HashTable::FacCatReport(){
+    cout<<endl;
+
+   if(CatHistory.size() == 0 )
+   {
+        cout<< "No Categories for facilities." <<endl;
+   }
+   else
+   {
+        cout<<setw(30)<< left << "Category" << "| " << setw(16) << left << "Facility Count" << " | " << "Percentage of Accepted" << endl;
+        cout << setw(67) <<setfill('-')<<"-"<<endl;
+        cout<< setfill(' ');
+        vector<Category>::iterator it;
+        for(it = CatHistory.begin(); it != CatHistory.end(); ++it)
+        {
+            for(int i = 0; i < M; ++i)
+            {
+                it->count = it->count + table[i]->searchMatch(it->name);
+        
+            }
+            
+            cout<<setw(30)<< left << it->name << "| " << setw(16) << right << it->count << " | " << setw(22) << right << fixed << setprecision(1) << ((it->count / totalAccepted ) *100.0) << endl;
+            cout.unsetf(ios::fixed);
+        }
+    }
+
 }

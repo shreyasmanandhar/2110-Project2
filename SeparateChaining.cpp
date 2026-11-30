@@ -2,6 +2,7 @@
 //Linked list to use in hash table to chain in separate bins
 #include "SeparateChaining.h"
 #include <iostream>
+#include "Utils.h"
 
 using namespace std;
 
@@ -63,6 +64,46 @@ Facilities* Chain::searchID(string inputID)
     return nullptr;
 }
 
+int Chain::searchName(string inputName, int bucket)
+{
+    bool found = false;
+    int MatchCnt =0;
+
+    for (Node* current = front; current!= nullptr; current = current->next){
+        if(equalsIgnoreCase(current->data.getFacName(), inputName)){
+            found = true;
+            cout<<"Found -> " <<current->data.getID()<<'|'<<current->data.getFacName()<<'|'<<current->data.getBuildName()<<'|'<<current->data.getCat()<<endl;
+            ++MatchCnt;
+        }
+    }
+
+    if(!found)
+    {
+        cout<< "No facility with Name \""<<inputName<<"\" was found in bucket # " << bucket <<"."<<endl;
+    }
+     return MatchCnt;
+}
+
+int Chain::searchCat(string inputCat, int bucket)
+{
+    bool found = false;
+    int MatchCnt =0;
+
+    for (Node* current = front; current!= nullptr; current = current->next){
+        if(equalsIgnoreCase(current->data.getCat(), inputCat)){
+            found = true;
+            cout<<"Found -> " <<current->data.getID()<<'|'<<current->data.getFacName()<<'|'<<current->data.getBuildName()<<'|'<<current->data.getCat()<<endl;
+            ++MatchCnt;
+        }
+    }
+
+    if(!found)
+    {
+        cout<< "No facility with category \""<<inputCat<<"\" was found in bucket # " << bucket <<"."<<endl;
+    }
+     return MatchCnt;
+}
+
 bool Chain::isDuplicate(string tempID)
 {
     for (Node* current = front; current!= nullptr; current = current->next){
@@ -71,4 +112,17 @@ bool Chain::isDuplicate(string tempID)
         }
     }
     return false;
+}
+
+float Chain::searchMatch(std::string name)
+{
+    float tempCount = 0.0;
+    for (Node* current = front; current!= nullptr; current = current->next){
+        if(current->data.getCat() == name)
+        {
+            tempCount++;
+        }
+    }
+
+    return tempCount;
 }

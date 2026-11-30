@@ -1,10 +1,15 @@
-#ifndef HashTable_h
-#define HashTable_h
+#ifndef HASHTABLE_H
+#define HASHTABLE_H
 
 #include "SeparateChaining.h"
 #include "CampusGraph.h"
 #include <string>
 #include <vector>
+
+struct Category{
+    std::string name ="blank";
+    float count = 0.0;
+};
 
 class HashTable
 {
@@ -32,16 +37,23 @@ class HashTable
     //duplicate check
     bool isDuplicate(std::string facID);
 
-    //find id
+    //find by ID, by name, by category
     void findID(std::string facID);
+    void findFacName(std::string searchfacName);
+    void findCat(std::string searchfacCat);
 
     void displayAll();
+
+    void FacCatReport();
 
     private:
 
         int totalCount;
         int collisions;
+        float totalAccepted;
         Chain* table[M];
+
+        std::vector<Category> CatHistory;
 
 };
 
