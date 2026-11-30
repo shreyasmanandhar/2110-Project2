@@ -1,6 +1,6 @@
 // main.cpp
 // Purpose: load data files and run the Milestone 1 menu.
-// Author: Member B (shared)
+// Author: Jake Williamson
 
 #include <iostream>
 #include <string>
