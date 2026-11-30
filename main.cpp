@@ -17,7 +17,7 @@ static void printMenu() {
     cout << "\n===== Campus Menu =====\n"
         << "1. View all facilities\n"
         << "2. Search facility by ID\n"
-        << "3. Search fecility by name\n"
+        << "3. Search facility by name\n"
         << "4. Search facility by category\n"
         << "5. View campus graph\n"
         << "6. Display graph counts and degrees\n"
@@ -105,9 +105,13 @@ int main(int argc, char* argv[]) {
                 break;
             case 3:
                 // Member A -- search facility by name
+                if (readName("Enter facility Name: ", name))
+                    facilities.findFacName(name);
                 break;            
             case 4:
                 // Member A -- search facility by category
+                if (readName("Enter facility Category: ", name))
+                    facilities.findCat(name);
                 break;
             case 5:
                 graph.displayGraph();
@@ -162,6 +166,7 @@ int main(int argc, char* argv[]) {
                 break;
             case 16:
                 //Member A --- facility category report
+                facilities.FacCatReport();
                 break;
             case 17:
                 graph.displayConnectivity();
