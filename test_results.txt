@@ -76,6 +76,75 @@ A5 | duplicate key attempt | F001|Main Reading Room|Library|Library
 	Actual: Not accepted, duplicate ID -> F001|Main Reading Room|Library|Library
 	PASS
 
+A7 | search for name, multiple facilities with the same name | Room 101
+	Expected: Found -> F005|Room 101|Engineering Building|Classroom
+			  Found -> F007|Room 101|Business Building|Classroom
+			  Found #2 matching facilities with the name: Room 101
+	Actual:   same as expected
+	PASS
+
+A8 | search for name that matches a category | Computer Lab
+	Expected:
+		No facility with Name "Computer Lab" was found in bucket # 1.
+		No facility with Name "Computer Lab" was found in bucket # 2.
+		No facility with Name "Computer Lab" was found in bucket # 3.
+		No facility with Name "Computer Lab" was found in bucket # 4.
+		No facility with Name "Computer Lab" was found in bucket # 5.
+		No facility with Name "Computer Lab" was found in bucket # 6.
+		No facility with Name "Computer Lab" was found in bucket # 7.
+		No facility with Name "Computer Lab" was found in bucket # 8.
+		No facility with Name "Computer Lab" was found in bucket # 9.
+		No facility with Name "Computer Lab" was found in bucket # 10.
+		No facility with Name "Computer Lab" was found in bucket # 11.
+		Found #0 matching facilities with the name: Computer Lab
+	Actual: same as expected
+	PASS
+
+A9 | search for category that matches a name | Computer Lab B
+	Expected:
+		No facility with category "Computer Lab B" was found in bucket # 1.
+		No facility with category "Computer Lab B" was found in bucket # 2.
+		No facility with category "Computer Lab B" was found in bucket # 3.
+		No facility with category "Computer Lab B" was found in bucket # 4.
+		No facility with category "Computer Lab B" was found in bucket # 5.
+		No facility with category "Computer Lab B" was found in bucket # 6.
+		No facility with category "Computer Lab B" was found in bucket # 7.
+		No facility with category "Computer Lab B" was found in bucket # 8.
+		No facility with category "Computer Lab B" was found in bucket # 9.
+		No facility with category "Computer Lab B" was found in bucket # 10.
+		No facility with category "Computer Lab B" was found in bucket # 11.
+		Found #0 matching facilities with the category: Computer Lab B
+	Actual: same as expected
+	PASS
+
+A10 | search for category | classroom 
+	Expected: 
+		Found -> F009|Room 205|Science Building|Classroom
+		Found -> F005|Room 101|Engineering Building|Classroom
+		Found -> F007|Room 101|Business Building|Classroom
+		Found #3 matching facilities with the category: Classroom
+	Actual: same as expected
+	PASS
+
+A11 | search for name ignore capitalization | MAIN reading RoOm
+	Expected:
+		Found -> F001|Main Reading Room|Library|Library
+		Found #1 matching facilities with the name: MAIN reading RoOm
+	Actual: same as expected
+	PASS
+
+A12 | search for category ignore capitalization | TutORing CeNteR
+	Expected:
+		Found -> F002|Tutoring Center|Library|Tutoring Center
+		Found #1 matching facilities with the category: TutORing CeNteR
+	Actual: same as expected 
+	PASS
+
+A13 | category report with no facilities | empty sample data
+	Expected: No Categories for facilities.
+	Actual: same as expected
+	PASS
+
 ---------------- 10.3 GRAPH AND BFS ----------------
 
 B8 | View campus graph | menu 3, sample data
